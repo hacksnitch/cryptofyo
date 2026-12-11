@@ -1,0 +1,63 @@
+{
+  "name": "cryptofyo",
+  "version": "1.0.0",
+  "description": "Encrypt any file with ChaCha20-Poly1305 or AES-256-GCM, with a built-in viewer for encrypted JPEG/PNG (.gex6).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist": "electron-builder --mac --win"
+  },
+  "author": "Mark Irvin",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3"
+  },
+  "productName": "cryptofyo",
+  "build": {
+    "appId": "com.cryptofyo.app",
+    "productName": "cryptofyo",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "fileAssociations": [
+      {
+        "ext": "gex6",
+        "name": "cryptofyo Encrypted Image",
+        "description": "Encrypted JPEG/PNG",
+        "role": "Editor"
+      },
+      {
+        "ext": "cfyo",
+        "name": "cryptofyo Encrypted File",
+        "description": "Encrypted file",
+        "role": "Editor"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
